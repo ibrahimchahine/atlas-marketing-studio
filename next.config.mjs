@@ -3,6 +3,9 @@ const nextConfig = {
   reactStrictMode: true,
   output: 'standalone',
   serverExternalPackages: ['@prisma/client', '.prisma/client'],
+  outputFileTracingIncludes: {
+    '/*': ['./src/generated/prisma/neon/*.wasm'],
+  },
   webpack: (config, { isServer }) => {
     if (!isServer) {
       // BYOK's request-context imports node:async_hooks (server-only). Client
