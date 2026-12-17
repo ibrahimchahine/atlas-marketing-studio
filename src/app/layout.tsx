@@ -22,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // catch→null:即便 SSR 读库失败也不让整页 500,退化为未登录 SSR(客户端会自行 fetch)。
   const session = await getServerSession(authOptions).catch(() => null);
   // 从 cookie 读用户语言,SSR 就渲染对应语言,并传给 client 作首帧初始值 → 语言层 SSR/client 一致。
-  const localeCookie = cookies().get('locale')?.value;
+  const localeCookie = (await cookies()).get('locale')?.value;
   const initialLocale = ((LOCALES as readonly string[]).includes(localeCookie || '') ? localeCookie : 'en') as Locale;
   return (
     <html lang={initialLocale}>
